@@ -56,7 +56,6 @@ builder.Services.AddScoped<IRentalService, RentalService>();
 builder.Services.AddScoped<IMovieRepository, MovieRepository>();
 builder.Services.AddScoped<IGenericRepository<Customer, RentalDbContext>, GenericRepository<Customer, RentalDbContext>>();
 var app = builder.Build();
-
 using (var scope = app.Services.CreateScope())
 {
     var services = scope.ServiceProvider;
