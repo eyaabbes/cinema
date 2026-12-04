@@ -5,10 +5,12 @@ using ASPCoreFirstApp.Models;
 using ASPCoreFirstApp.ViewModels;
 using ASPCoreFirstApp.Data;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.AspNetCore.Authorization;
 
 namespace ASPCoreFirstApp.Controllers
 {
     [Route("Movie")]
+    [Authorize]
     public class MovieController : Controller
     {
         private readonly ApplicationDbContext _db;
