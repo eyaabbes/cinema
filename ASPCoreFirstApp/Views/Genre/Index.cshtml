@@ -1,0 +1,23 @@
+@model List<ASPCoreFirstApp.Models.Genre>
+
+<h2>Liste des genres</h2>
+
+<a asp-action="Create">Ajouter un genre</a>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Nom</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var genre in Model)
+        {
+            <tr>
+                <td>@genre.Id</td>
+                <td>@genre.Name</td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,20 @@
+@model ASPCoreFirstApp.Models.Genre
+
+<h2>Ajouter un genre</h2>
+
+<form asp-action="Create" method="post">
+
+    <div class="form-group">
+        <label asp-for="Name">Nom du genre</label>
+        <input asp-for="Name" class="form-control" />
+
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Ajouter
+    </button>
+
+    <a asp-action="Index">Retour</a>
+
+</form>

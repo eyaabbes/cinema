@@ -1,0 +1,20 @@
+@model ASPCoreFirstApp.Models.Movie
+
+<h2>Supprimer un film</h2>
+
+<p>Voulez-vous vraiment supprimer ce film ?</p>
+
+<div>
+    <p><strong>Identifiant :</strong> @Model.Id</p>
+    <p><strong>Nom :</strong> @Model.Name</p>
+    <p><strong>Genre :</strong> @(Model.Genre?.Name ?? "Non renseigné")</p>
+</div>
+
+<form asp-action="DeleteConfirmed" asp-route-id="@Model.Id" method="post">
+
+    <button type="submit" class="btn btn-danger">
+        Confirmer la suppression
+    </button>
+
+    <a asp-action="Index">Annuler</a>
+</form>

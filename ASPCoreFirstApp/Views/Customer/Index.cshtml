@@ -1,0 +1,30 @@
+﻿@model IEnumerable<Customer>
+
+<h2>Liste des clients</h2>
+
+<a asp-action="Create" class="btn btn-primary">
+    Ajouter un client
+</a>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Nom</th>
+            <th>Abonnement</th>
+            <th>Remise</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var c in Model)
+        {
+            <tr>
+                <td>@c.Id</td>
+                <td>@c.Name</td>
+                <td>@(c.MembershipType?.Name ?? "Aucun")</td>
+                <td>@(c.MembershipType?.DiscountPercent ?? 0) %</td>
+            </tr>
+        }
+    </tbody>
+</table>

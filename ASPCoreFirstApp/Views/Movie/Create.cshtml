@@ -1,0 +1,37 @@
+@model ASPCoreFirstApp.Models.Movie
+
+<h2>Ajouter un film</h2>
+
+<form asp-controller="Movie" asp-action="Create" method="post">
+
+    @Html.AntiForgeryToken()
+
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="form-group">
+        <label asp-for="Name">Nom du film</label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="GenreId">Genre</label>
+
+        <select asp-for="GenreId" asp-items="ViewBag.Genres" class="form-control">
+            <option value="">-- Choisir un genre --</option>
+        </select>
+
+        <span asp-validation-for="GenreId" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Ajouter
+    </button>
+
+    <a asp-controller="Movie" asp-action="Index">Retour</a>
+
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

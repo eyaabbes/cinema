@@ -1,0 +1,79 @@
+@model ASPCoreFirstApp.ViewModels.MovieCustomerViewModel
+
+<h2>Informations du client</h2>
+
+<div class="customer">
+    <p><strong>Identifiant :</strong> @Model.Customer.Id</p>
+    <p><strong>Nom :</strong> @Model.Customer.Name</p>
+</div>
+
+<h2>Liste des films</h2>
+
+<p style="text-align:center">
+    <a asp-controller="Movie" asp-action="Create">
+        Ajouter un film
+    </a>
+</p>
+
+<table>
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Nom du film</th>
+            <th>Genre</th>
+            <th>Disponibilité</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var movie in Model.Movies)
+        {
+            <tr>
+                <td>@movie.Id</td>
+                <td>@movie.Name</td>
+                <td>@movie.Genre?.Name</td>
+                <td>
+                    @(movie.IsAvailable ? "Disponible" : "Non disponible")
+                </td>
+                <td>
+                    <a asp-controller="Movie" asp-action="Details" asp-route-id="@movie.Id">
+                        Détails
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<style>
+    h2 {
+        text-align: center;
+        margin-top: 25px;
+    }
+
+    .customer {
+        max-width: 400px;
+        margin: 20px auto;
+        padding: 15px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+    }
+
+    table {
+        width: 80%;
+        margin: 20px auto;
+        border-collapse: collapse;
+    }
+
+    th,
+    td {
+        border: 1px solid #ccc;
+        padding: 12px;
+        text-align: center;
+    }
+
+    th {
+        background-color: #eeeeee;
+    }
+</style>
