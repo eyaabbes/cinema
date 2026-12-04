@@ -19,6 +19,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.Extensions.Logging;
+using ASPCoreFirstApp.Data;
 
 namespace ASPCoreFirstApp.Areas.Identity.Pages.Account
 {
@@ -30,13 +31,17 @@ namespace ASPCoreFirstApp.Areas.Identity.Pages.Account
         private readonly IUserEmailStore<ApplicationUser> _emailStore;
         private readonly ILogger<RegisterModel> _logger;
         private readonly IEmailSender _emailSender;
+        private readonly RentalDbContext _rentalContext;
+        private readonly AppIdentityDbContext _identityContext;
 
         public RegisterModel(
             UserManager<ApplicationUser> userManager,
             IUserStore<ApplicationUser> userStore,
             SignInManager<ApplicationUser> signInManager,
             ILogger<RegisterModel> logger,
-            IEmailSender emailSender)
+            IEmailSender emailSender,
+            RentalDbContext rentalContext,
+            AppIdentityDbContext identityContext)
         {
             _userManager = userManager;
             _userStore = userStore;
@@ -44,6 +49,8 @@ namespace ASPCoreFirstApp.Areas.Identity.Pages.Account
             _signInManager = signInManager;
             _logger = logger;
             _emailSender = emailSender;
+            _rentalContext = rentalContext;
+            _identityContext = identityContext;
         }
 
         /// <summary>
@@ -110,30 +117,58 @@ namespace ASPCoreFirstApp.Areas.Identity.Pages.Account
 
                 if (result.Succeeded)
                 {
-                    _logger.LogInformation("User created a new account with password.");
-
-                    var userId = await _userManager.GetUserIdAsync(user);
-                    var code = await _userManager.GenerateEmailConfirmationTokenAsync(user);
-                    code = WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(code));
-                    var callbackUrl = Url.Page(
-                        "/Account/ConfirmEmail",
-                        pageHandler: null,
-                        values: new { area = "Identity", userId = userId, code = code, returnUrl = returnUrl },
-                        protocol: Request.Scheme);
-
-                    await _emailSender.SendEmailAsync(Input.Email, "Confirm your email",
-                        $"Please confirm your account by <a href='{HtmlEncoder.Default.Encode(callbackUrl)}'>clicking here</a>.");
-
-                    if (_userManager.Options.SignIn.RequireConfirmedAccount)
+                    try
                     {
-                        return RedirectToPage("RegisterConfirmation", new { email = Input.Email, returnUrl = returnUrl });
-                    }
-                    else
-                    {
+                        // 1. Créer le client dans RentalDbContext
+                        var customer = new Customer
+                        {
+                            Name = Input.Email,
+                            Email = Input.Email,
+                            MembershipTypeId = 1
+                        };
+
+                        _rentalContext.Customers.Add(customer);
+                        await _rentalContext.SaveChangesAsync();
+
+                        // 2. Relier le client au compte Identity
+                        user.CustomerId = customer.Id;
+
+                        var updateResult = await _userManager.UpdateAsync(user);
+
+                        if (!updateResult.Succeeded)
+                        {
+                            // Compensation : supprimer le client créé
+                            _rentalContext.Customers.Remove(customer);
+                            await _rentalContext.SaveChangesAsync();
+
+                            await _userManager.DeleteAsync(user);
+
+                            foreach (var error in updateResult.Errors)
+                                ModelState.AddModelError(string.Empty, error.Description);
+
+                            return Page();
+                        }
+
+                        // 3. Continuer le processus normal d'inscription
+                        _logger.LogInformation("User and Customer created.");
+
                         await _signInManager.SignInAsync(user, isPersistent: false);
                         return LocalRedirect(returnUrl);
                     }
+                    catch (Exception)
+                    {
+                        // Compensation : supprimer le compte Identity
+                        await _userManager.DeleteAsync(user);
+
+                        ModelState.AddModelError(
+                            string.Empty,
+                            "Impossible de créer le client. L'inscription a été annulée."
+                        );
+
+                        return Page();
+                    }
                 }
+
                 foreach (var error in result.Errors)
                 {
                     ModelState.AddModelError(string.Empty, error.Description);

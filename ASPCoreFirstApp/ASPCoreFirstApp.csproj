@@ -1,9 +1,10 @@
-<Project Sdk="Microsoft.NET.Sdk.Web">
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
 
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>6b828248-2ba1-49a1-8474-48ed85a2fc05</UserSecretsId>
   </PropertyGroup>
   <ItemGroup>
   <None Update="Data\Seed\genres.json">
