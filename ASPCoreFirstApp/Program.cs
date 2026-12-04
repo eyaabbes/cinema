@@ -18,15 +18,23 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 );
 builder.Services.AddDbContext<AppIdentityDbContext>(options =>
     options.UseSqlServer(
-        builder.Configuration.GetConnectionString("IdentityConnection")
+        builder.Configuration.GetConnectionString("DefaultConnection3")
     )
 );
+//ajout du role et de l'authentification
 builder.Services.AddDefaultIdentity<ApplicationUser>(options =>
 {
     options.SignIn.RequireConfirmedAccount = false;
 })
 .AddRoles<IdentityRole>()
 .AddEntityFrameworkStores<AppIdentityDbContext>();
+// ajout des politiques d'autorisation
+builder.Services.Configure<IdentityOptions>(options =>
+{
+    options.Password.RequiredLength = 8;
+    options.Password.RequireDigit = true;
+    options.Password.RequireUppercase = true;
+});
 
 builder.Services.AddRazorPages();
 builder.Services.AddDbContext<RentalDbContext>(options =>
