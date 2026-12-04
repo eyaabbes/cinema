@@ -3,9 +3,11 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using ASPCoreFirstApp.Data;
 using ASPCoreFirstApp.Models;
+using Microsoft.AspNetCore.Authorization;
 
 namespace ASPCoreFirstApp.Controllers
 {
+    [Authorize(Roles = "Admin")]
     public class GenreController : Controller
     {
         private readonly ApplicationDbContext _db;

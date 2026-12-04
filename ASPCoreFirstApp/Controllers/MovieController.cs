@@ -10,7 +10,7 @@ using Microsoft.AspNetCore.Authorization;
 namespace ASPCoreFirstApp.Controllers
 {
     [Route("Movie")]
-    [Authorize]
+    [Authorize(Roles = "Admin")]
     public class MovieController : Controller
     {
         private readonly ApplicationDbContext _db;
@@ -28,6 +28,7 @@ namespace ASPCoreFirstApp.Controllers
         }
 
         [HttpGet("Index")]
+        [AllowAnonymous]
         public async Task<IActionResult> Index()
         {
             Customer customer = new Customer
@@ -51,6 +52,7 @@ namespace ASPCoreFirstApp.Controllers
         }
 
         [HttpGet("Details/{id}")]
+        [AllowAnonymous]
         public async Task<IActionResult> Details(int id)
         {
             // 1. Récupérer le film depuis SQL Server

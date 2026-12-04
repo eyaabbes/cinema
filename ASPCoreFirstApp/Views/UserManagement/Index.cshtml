@@ -1,0 +1,21 @@
+@model IEnumerable<ASPCoreFirstApp.Controllers.UserViewModel>
+
+<h2>Liste des utilisateurs</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Email</th>
+            <th>Ville</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var user in Model)
+        {
+            <tr>
+                <td>@user.Email</td>
+                <td>@user.City</td>
+            </tr>
+        }
+    </tbody>
+</table>
