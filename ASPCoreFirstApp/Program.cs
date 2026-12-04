@@ -1,5 +1,9 @@
 using Microsoft.EntityFrameworkCore;
 using ASPCoreFirstApp.Data;
+using ASPCoreFirstApp.Repositories;
+using ASPCoreFirstApp.Services;
+using ASPCoreFirstApp.Models;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -17,8 +21,16 @@ builder.Configuration.GetConnectionString("DefaultConnection2")));
 builder.Services.Configure<MongoDbSettings>(
     builder.Configuration.GetSection("MongoDbSettings"));
 
-builder.Services.AddSingleton<ReviewService>();
+builder.Services.AddScoped<IReviewRepository, ReviewRepository>();
 
+builder.Services.AddScoped<ReviewService>(); builder.Services.AddScoped(
+    typeof(IGenericRepository<,>),
+    typeof(GenericRepository<,>)
+);
+builder.Services.AddScoped<IRentalService, RentalService>();
+
+builder.Services.AddScoped<IMovieRepository, MovieRepository>();
+builder.Services.AddScoped<IGenericRepository<Customer, RentalDbContext>, GenericRepository<Customer, RentalDbContext>>();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

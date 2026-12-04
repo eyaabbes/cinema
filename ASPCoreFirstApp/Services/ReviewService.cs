@@ -1,25 +1,20 @@
 using MongoDB.Driver;
 using Microsoft.Extensions.Options;
 
+
 public class ReviewService
 {
-    private readonly IMongoCollection<Review> _reviews;
+    private readonly IReviewRepository _reviewRepository;
 
-    public ReviewService(IOptions<MongoDbSettings> settings)
+    public ReviewService(IReviewRepository reviewRepository)
     {
-        var mongoClient = new MongoClient(
-            settings.Value.ConnectionString);
-
-        var database = mongoClient.GetDatabase(
-            settings.Value.DatabaseName);
-
-        _reviews = database.GetCollection<Review>("reviews");
+        _reviewRepository = reviewRepository;
     }
 
     // Calculer la moyenne des notes d'un film
     public async Task<double> GetAverageRatingAsync(int movieId)
     {
-        var reviews = await GetByMovieIdAsync(movieId);
+        var reviews = await _reviewRepository.GetByMovieIdAsync(movieId);
 
         if (!reviews.Any())
         {
@@ -29,24 +24,21 @@ public class ReviewService
         return reviews.Average(r => r.Rating);
     }
 
-
     // Récupérer tous les avis
     public async Task<List<Review>> GetAllAsync()
     {
-        return await _reviews.Find(_ => true).ToListAsync();
+        return await _reviewRepository.GetAllAsync();
     }
 
     // Récupérer les avis d'un film
     public async Task<List<Review>> GetByMovieIdAsync(int movieId)
     {
-        return await _reviews
-            .Find(r => r.MovieId == movieId)
-            .ToListAsync();
+        return await _reviewRepository.GetByMovieIdAsync(movieId);
     }
 
     // Ajouter un avis
     public async Task CreateAsync(Review review)
     {
-        await _reviews.InsertOneAsync(review);
+        await _reviewRepository.CreateAsync(review);
     }
 }

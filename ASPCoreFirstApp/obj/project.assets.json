@@ -4327,11 +4327,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\GMI\\ASPCoreFirstApp\\ASPCoreFirstApp.csproj",
+      "projectUniqueName": "C:\\Users\\GMI\\Desktop\\tp4\\ASPCoreFirstApp\\ASPCoreFirstApp.csproj",
       "projectName": "ASPCoreFirstApp",
-      "projectPath": "C:\\Users\\GMI\\ASPCoreFirstApp\\ASPCoreFirstApp.csproj",
+      "projectPath": "C:\\Users\\GMI\\Desktop\\tp4\\ASPCoreFirstApp\\ASPCoreFirstApp.csproj",
       "packagesPath": "C:\\Users\\GMI\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\GMI\\ASPCoreFirstApp\\obj\\",
+      "outputPath": "C:\\Users\\GMI\\Desktop\\tp4\\ASPCoreFirstApp\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

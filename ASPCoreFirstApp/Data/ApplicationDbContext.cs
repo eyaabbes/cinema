@@ -1,7 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using ASPCoreFirstApp.Models;
 using System.Text.Json;
-using ASPCoreFirstApp.Models;
 
 namespace ASPCoreFirstApp.Data
 {
